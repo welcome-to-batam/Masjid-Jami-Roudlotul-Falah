@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#14583f">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Buku kas dan laporan keuangan Masjid Jami' Roudlotul Falah — pencatatan kas, laporan periode, dan transparansi dana jamaah.">
@@ -22,7 +22,7 @@
 .kas-card .kas-ico{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:10px;background:var(--mint);display:grid;place-items:center;color:var(--green-2)}
 .kas-card .kas-ico .icon{width:17px;height:17px}
 .kas-card.gold .kas-ico{background:#fdf3dd;color:#8a6a1f}
-.saldo-edit{position:absolute;left:14px;bottom:12px;border:0;background:none;color:var(--green-2);font:inherit;font-size:11px;font-weight:900;cursor:pointer;display:flex;align-items:center;gap:4px;padding:2px 0}
+.saldo-edit{position:static;margin-top:7px;border:0;background:none;color:var(--green-2);font:inherit;font-size:11px;font-weight:900;cursor:pointer;display:flex;align-items:center;gap:4px;padding:2px 0}
 .saldo-edit .icon{width:12px;height:12px}
 .saldo-edit:hover{text-decoration:underline}
 
@@ -63,6 +63,20 @@
 .ledger tfoot .num{color:var(--green);font-size:13px}
 
 .table-note{font-size:11.5px;color:var(--muted);margin-top:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* ---------- Responsif HP: cegah luber horizontal & rapatkan tombol ---------- */
+@media(max-width:620px){
+  .admin-top{padding:10px 14px}
+  .admin-header-actions{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:7px}
+  .admin-header-actions .outline-button,.admin-header-actions .primary-button{width:100%;min-width:0;padding:9px 6px;font-size:12px;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:5px}
+  .kas-cards{grid-template-columns:repeat(2,1fr);gap:9px;margin:14px 0}
+  .kas-card{padding:12px 13px;min-width:0}
+  .kas-card small{font-size:10px;padding-right:30px}
+  .kas-card strong{font-size:15px}
+  .kas-card .kas-ico{width:26px;height:26px;top:10px;right:10px;border-radius:8px}
+  .kas-card .kas-ico .icon{width:13px;height:13px}
+}
+body.admin-page{overflow-x:clip}
 
 /* ---------- Cetak ---------- */
 .print-kop,.print-sign,.print-meta,.print-summary{display:none}
