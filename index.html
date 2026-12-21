@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#14583f">
+  <meta name="description" content="Website resmi Masjid Jami' Roudlotul Falah, Campurejo Panceng Gresik.">
+  <title>Masjid Jami' Roudlotul Falah</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img id="headerLogo" src="assets/header.png" alt="Logo Masjid" onerror="this.style.display='none'">
+      <span><b>Masjid Jami'</b><strong>Roudlotul Falah</strong><small>Campurejo Panceng Gresik</small></span>
+    </a>
+    <a class="admin-link" href="login.html">Admin</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img id="heroBanner" src="assets/banner.png" alt="Masjid Jami' Roudlotul Falah"
+           onerror="this.style.display='none'">
+      <div class="hero-shade"></div>
+      <div class="hero-copy">
+        <span class="eyebrow">SELAMAT DATANG DI</span>
+        <h1>Masjid Jami'<br>Roudlotul Falah</h1>
+        <p>Campurejo Panceng Gresik</p>
+        <a class="gold-button" href="#tentang">Mengenal Masjid</a>
+      </div>
+    </section>
+
+    <section class="welcome section" id="tentang">
+      <span class="eyebrow green">ASSALAMUALAIKUM WARAHMATULLAHI WABARAKATUH</span>
+      <h2>Rumah Ibadah, Pusat Ukhuwah</h2>
+      <p>Selamat datang di website Masjid Jami' Roudlotul Falah. Semoga menjadi sarana informasi, pelayanan, dan penguat silaturahmi seluruh jamaah.</p>
+    </section>
+
+    <section class="section">
+      <div class="section-heading"><div><span class="eyebrow green">JELAJAHI</span><h2>Layanan Masjid</h2></div></div>
+      <div class="menu-grid">
+        <a class="menu-card" href="#profil"><span>🕌</span><b>Profil Masjid</b><small>Sejarah dan informasi</small></a>
+        <a class="menu-card" href="#pengurus"><span>🤝</span><b>Kepengurusan</b><small>Pengurus DKM</small></a>
+        <a class="menu-card" href="#kegiatan"><span>📅</span><b>Kegiatan</b><small>Agenda jamaah</small></a>
+        <a class="menu-card" href="#kajian"><span>📖</span><b>Kajian Islam</b><small>Jadwal dan materi</small></a>
+        <a class="menu-card" href="#berita"><span>📢</span><b>Berita</b><small>Info dan pengumuman</small></a>
+        <a class="menu-card" href="#keuangan"><span>💚</span><b>Keuangan</b><small>Laporan transparan</small></a>
+        <a class="menu-card" href="#pelayanan"><span>🫱🏻‍🫲🏽</span><b>Pelayanan Jamaah</b><small>Layanan masyarakat</small></a>
+        <a class="menu-card" href="#galeri"><span>📸</span><b>Galeri</b><small>Dokumentasi masjid</small></a>
+        <a class="menu-card" href="#kontak"><span>📍</span><b>Kontak & Lokasi</b><small>Hubungi kami</small></a>
+      </div>
+    </section>
+
+    <section class="section tinted" id="profil">
+      <div class="section-heading"><div><span class="eyebrow green">TENTANG KAMI</span><h2>Profil Masjid</h2></div></div>
+      <div id="profilContent" class="content-panel"><p>Informasi profil masjid akan ditampilkan di sini.</p></div>
+    </section>
+
+    <section class="section" id="pengurus">
+      <div class="section-heading"><div><span class="eyebrow green">ORGANISASI</span><h2>Pengurus Masjid</h2></div></div>
+      <div id="pengurusList" class="data-grid"><p class="empty">Data pengurus akan ditampilkan setelah ditambahkan oleh admin.</p></div>
+    </section>
+
+    <section class="section tinted" id="kegiatan">
+      <div class="section-heading"><div><span class="eyebrow green">AGENDA</span><h2>Kegiatan Masjid</h2></div></div>
+      <div id="kegiatanList" class="data-grid"><p class="empty">Belum ada kegiatan yang dipublikasikan.</p></div>
+    </section>
+
+    <section class="section" id="kajian">
+      <div class="section-heading"><div><span class="eyebrow green">MENUNTUT ILMU</span><h2>Kajian Islam</h2></div></div>
+      <div id="kajianList" class="data-grid"><p class="empty">Jadwal kajian akan ditampilkan di sini.</p></div>
+    </section>
+
+    <section class="section tinted" id="berita">
+      <div class="section-heading"><div><span class="eyebrow green">INFORMASI TERBARU</span><h2>Berita & Pengumuman</h2></div></div>
+      <div id="beritaList" class="data-grid"><p class="empty">Belum ada berita atau pengumuman.</p></div>
+    </section>
+
+    <section class="section finance-section" id="keuangan">
+      <div class="section-heading"><div><span class="eyebrow">AMANAH DAN TRANSPARAN</span><h2>Laporan Keuangan</h2></div></div>
+      <p>Ringkasan keuangan yang telah disetujui pengurus akan ditampilkan secara terbuka untuk jamaah.</p>
+      <div class="finance-summary">
+        <div><small>Total Pemasukan</small><strong id="incomeTotal">Rp0</strong></div>
+        <div><small>Total Pengeluaran</small><strong id="expenseTotal">Rp0</strong></div>
+        <div><small>Saldo</small><strong id="balanceTotal">Rp0</strong></div>
+      </div>
+      <div id="financeList" class="data-grid"></div>
+      <small class="privacy-note">Hanya transaksi berstatus disetujui yang ditampilkan. Informasi pribadi donatur tidak dipublikasikan.</small>
+    </section>
+
+    <section class="section" id="pelayanan">
+      <div class="section-heading"><div><span class="eyebrow green">UNTUK JAMAAH</span><h2>Pelayanan Jamaah</h2></div></div>
+      <div id="pelayananList" class="data-grid"><p class="empty">Informasi layanan akan ditampilkan di sini.</p></div>
+    </section>
+
+    <section class="section tinted" id="galeri">
+      <div class="section-heading"><div><span class="eyebrow green">DOKUMENTASI</span><h2>Galeri Masjid</h2></div></div>
+      <div id="galeriList" class="gallery-grid"><p class="empty">Foto kegiatan akan ditampilkan di sini.</p></div>
+    </section>
+
+    <section class="section contact-section" id="kontak">
+      <span class="eyebrow">SILATURAHMI</span><h2>Kontak & Lokasi</h2>
+      <p id="addressText">Campurejo, Kecamatan Panceng, Kabupaten Gresik, Jawa Timur.</p>
+      <a id="mapLink" class="gold-button" href="https://www.google.com/maps/search/?api=1&query=Masjid+Jami+Roudlotul+Falah+Campurejo+Panceng+Gresik" target="_blank" rel="noopener">Buka Google Maps</a>
+    </section>
+  </main>
+
+  <footer><b>Masjid Jami' Roudlotul Falah</b><span>Campurejo Panceng Gresik</span><small>Semoga Allah memakmurkan masjid kita.</small></footer>
+  <nav class="bottom-nav">
+    <a href="#">⌂<small>Beranda</small></a><a href="#kegiatan">▦<small>Kegiatan</small></a><a href="#keuangan">♡<small>Keuangan</small></a><a href="#galeri">▧<small>Galeri</small></a><a href="#kontak">⋯<small>Lainnya</small></a>
+  </nav>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
