@@ -1,3 +1,35 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14583f"><title>Login Admin</title><link rel="stylesheet" href="style.css"></head><body class="login-page">
-<main class="login-card"><a href="index.html" class="back-link">← Kembali ke Beranda</a><div class="login-emblem">🕌</div><span class="eyebrow green">PANEL PENGELOLA</span><h1>Login Admin</h1><p>Masuk menggunakan akun yang telah didaftarkan oleh Super Admin.</p>
-<form id="loginForm"><label>Email<input id="email" type="email" autocomplete="username" required></label><label>Password<input id="password" type="password" autocomplete="current-password" required></label><button class="primary-button" type="submit">Masuk ke Dashboard</button><p id="loginMessage" class="message" aria-live="polite"></p></form></main><script type="module" src="login.js"></script></body></html>
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14583f">
+<meta name="robots" content="noindex,nofollow">
+<title>Login Admin</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+<main class="login-card">
+<a href="index.html" class="back-link">← Kembali ke Beranda</a>
+<div class="login-emblem" aria-hidden="true"><svg class="icon"><use href="#i-mosque"/></svg></div>
+<span class="eyebrow green">PANEL PENGELOLA</span>
+<h1>Login Admin</h1>
+<p>Masuk menggunakan akun yang telah didaftarkan oleh Super Admin.</p>
+
+<!-- Sprite ikon -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-mosque" viewBox="0 0 24 24"><path d="M12 2.5c-3.2 2.4-5.8 4.3-5.8 7.3h11.6c0-3-2.6-4.9-5.8-7.3z"/><path d="M4.5 21v-8.5"/><path d="M19.5 21v-8.5"/><path d="M4.5 12.5h15"/><path d="M10 21v-3.5a2 2 0 0 1 4 0V21"/><path d="M2 21h20"/></symbol>
+</svg>
+
+<form id="loginForm">
+<label>Email<input id="email" type="email" autocomplete="username" required></label>
+<label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+<button class="primary-button" id="loginBtn" type="submit">Masuk ke Dashboard</button>
+<p id="loginMessage" class="message" aria-live="polite"></p>
+</form>
+</main>
+<script type="module" src="login.js"></script>
+</body>
+</html>
