@@ -4,16 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#14583f">
+<meta name="robots" content="noindex,nofollow">
 <title>Dashboard Admin</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="stylesheet" href="style.css">
 </head>
 
 <body class="admin-page">
 
+<!-- Sprite ikon (dipakai header & tab) -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-mosque" viewBox="0 0 24 24"><path d="M12 2.5c-3.2 2.4-5.8 4.3-5.8 7.3h11.6c0-3-2.6-4.9-5.8-7.3z"/><path d="M4.5 21v-8.5"/><path d="M19.5 21v-8.5"/><path d="M4.5 12.5h15"/><path d="M10 21v-3.5a2 2 0 0 1 4 0V21"/><path d="M2 21h20"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+</svg>
+
 <header class="admin-top">
 
 <a href="index.html" class="brand compact">
-<span>🕌</span>
+<img src="assets/icon-192.png" alt="Logo Masjid Jami' Roudlotul Falah" width="40" height="40">
 <span>
 <b>Masjid Jami'</b>
 <strong>Roudlotul Falah</strong>
@@ -48,7 +57,51 @@ Akun ini belum terdaftar sebagai admin aktif. Hubungi Super Admin.
 
 <div class="admin-tabs" id="moduleTabs"></div>
 
-<section class="admin-panel">
+<!-- Panel Profil Masjid (identitas) -->
+<section class="admin-panel" id="identitasPanel" hidden>
+<h2>Profil Masjid</h2>
+<p>Ubah identitas yang tampil di beranda: nama, teks profil, alamat, peta, logo, dan banner. Perubahan langsung tampil untuk seluruh jamaah.</p>
+
+<form id="identitasForm" class="identitas-form">
+
+<label>Nama Masjid
+<input id="idNama" maxlength="120" placeholder="Masjid Jami' Roudlotul Falah">
+</label>
+
+<label>Teks Profil — sejarah, visi misi, atau deskripsi (tampil di bagian Profil Masjid)
+<textarea id="idProfil" rows="5" placeholder="Tuliskan profil masjid. Setiap baris baru akan menjadi paragraf tersendiri."></textarea>
+</label>
+
+<label>Alamat — tampil di bagian Kontak & Lokasi
+<input id="idAlamat" placeholder="Campurejo, Kecamatan Panceng, Kabupaten Gresik, Jawa Timur.">
+</label>
+
+<label>Link Google Maps
+<input id="idMaps" type="url" placeholder="https://www.google.com/maps/...">
+</label>
+
+<div class="form-row">
+<label>URL Logo (opsional)
+<input id="idLogo" type="url" placeholder="https://.../logo.png">
+</label>
+
+<label>URL Banner (opsional)
+<input id="idBanner" type="url" placeholder="https://.../banner.jpg">
+</label>
+</div>
+
+<div class="form-actions">
+<button class="primary-button" type="submit">Simpan Profil</button>
+<button class="outline-button" id="idResetBtn" type="button">Kembalikan</button>
+</div>
+
+<p id="identitasMessage" class="message" aria-live="polite"></p>
+
+</form>
+</section>
+
+<!-- Panel data umum -->
+<section class="admin-panel" id="recordPanel">
 <h2 id="moduleTitle">Kelola Data</h2>
 <p id="moduleHelp">Tambahkan dan kelola informasi masjid.</p>
 
@@ -111,7 +164,7 @@ Akun ini belum terdaftar sebagai admin aktif. Hubungi Super Admin.
 </form>
 </section>
 
-<section class="admin-panel">
+<section class="admin-panel" id="recordListPanel">
 <h2>Data Tersimpan</h2>
 <div id="recordList" class="admin-record-list"></div>
 </section>
