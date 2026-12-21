@@ -1,4 +1,4 @@
-const CACHE_NAME="masjid-roudlotul-falah-v2";
+const CACHE_NAME="masjid-roudlotul-falah-v3";
 const CORE=["./","./index.html","./login.html","./admin.html","./style.css","./app.js","./admin.js","./login.js","./firebase-config.js","./manifest.json"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE_NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
