@@ -1,0 +1,22 @@
+{
+  "name": "Masjid Jami' Roudlotul Falah",
+  "short_name": "Masjid Roudlotul Falah",
+  "description": "Website dan layanan jamaah Masjid Jami' Roudlotul Falah, Campurejo Panceng Gresik.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8fcf9",
+  "theme_color": "#14583f",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
