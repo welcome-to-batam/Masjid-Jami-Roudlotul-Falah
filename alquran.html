@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#14583f">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Al-Qur'an digital lengkap 114 surat — teks Arab, latin, terjemahan Indonesia, dan murottal 6 qari. Gratis dari Masjid Jami' Roudlotul Falah.">
+<title>Al-Qur'an Digital — Masjid Jami' Roudlotul Falah</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css?v=9">
+
+<style>
+/* ---------- Al-Qur'an (khusus halaman ini) ---------- */
+.last-read{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#fffaf0,#fdf3dd);border:1px solid #f0dfb5;border-radius:16px;padding:13px 16px;margin:16px 0;box-shadow:var(--shadow)}
+.last-read .lr-ico{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:#fdf3dd;color:#8a6a1f;display:grid;place-items:center;border:1px solid #f0dfb5}
+.last-read .lr-ico .icon{width:18px;height:18px}
+.last-read b{color:#8a6a1f;font-size:13px;display:block}
+.last-read small{color:#a98c4b;font-size:11.5px}
+.last-read .lr-go{margin-left:auto;white-space:nowrap}
+
+.quran-toolbar{display:flex;gap:9px;margin:14px 0 4px;flex-wrap:wrap}
+.quran-toolbar .search{flex:1;min-width:190px}
+.quran-toolbar input,.quran-toolbar select{border:1px solid #d7e4db;border-radius:12px;padding:11px 13px;font:inherit;font-size:14px;background:var(--paper);color:var(--ink)}
+.quran-toolbar input{width:100%}
+.quran-toolbar input:focus,.quran-toolbar select:focus{border-color:var(--green-2);outline:none;box-shadow:0 0 0 3px #14583f1a}
+.quran-toolbar select{cursor:pointer}
+
+.list-status{font-size:12.5px;color:var(--muted);margin:14px 0}
+.surah-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:10px;margin:12px 0}
+.surah-item{display:flex;align-items:center;gap:11px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:11px 13px;box-shadow:var(--shadow);cursor:pointer;transition:transform .2s,box-shadow .2s;text-align:left;font:inherit;width:100%}
+.surah-item:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift)}
+.surah-no{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:var(--mint);color:var(--green);font-weight:900;display:grid;place-items:center;font-size:12.5px}
+.surah-item .meta{flex:1;min-width:0}
+.surah-item .meta b{color:var(--green);font-size:13.5px;display:block;line-height:1.3}
+.surah-item .meta small{color:var(--muted);font-size:10.5px;display:block;line-height:1.35}
+.surah-arab{font-family:'Amiri',serif;color:#a27a27;font-size:19px;line-height:1.4;flex:0 0 auto}
+.src-note{font-size:11px;color:var(--muted);margin:14px 0 4px}
+
+/* ---------- Pembaca surat ---------- */
+.reader-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 14px}
+.reader-pn{display:flex;gap:7px}
+.surah-hero{background:linear-gradient(135deg,var(--green),var(--green-2));border-radius:18px;padding:22px 18px 18px;text-align:center;box-shadow:var(--shadow);color:#fff}
+.surah-hero .nama-arab{font-family:'Amiri',serif;font-size:34px;color:var(--gold-2);line-height:1.5}
+.surah-hero h1{color:#fff;font-size:21px;margin:2px 0 8px}
+.surah-hero .chips{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+.surah-hero .chip{background:#ffffff1f;border:1px solid #ffffff40;border-radius:20px;padding:3px 12px;font-size:11px;font-weight:800}
+.surah-hero .desc{font-size:11.5px;opacity:.92;margin:12px auto 0;max-width:640px}
+.qari-row{display:flex;gap:9px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:12px 0;box-shadow:var(--shadow);flex-wrap:wrap}
+.qari-row label{font-size:11px;font-weight:900;color:var(--green);display:flex;align-items:center;gap:7px}
+.qari-row select{border:1px solid #d7e4db;border-radius:10px;padding:8px 10px;font:inherit;font-size:12.5px;background:#fcfefc;color:var(--ink);cursor:pointer}
+.qari-row .hint{margin-left:auto;font-size:11px;color:var(--muted)}
+.bismillah{text-align:center;font-family:'Amiri',serif;font-size:27px;color:var(--green);margin:20px 0 4px}
+.ayat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0;box-shadow:var(--shadow);scroll-margin-top:92px}
+.ayat.playing{border-color:var(--green-2);background:var(--mint-2);box-shadow:0 0 0 2px #1f765433}
+.ayat-top{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.ayat-badge{background:var(--mint);color:var(--green);font-size:11px;font-weight:900;border-radius:8px;padding:2px 10px}
+.ayat-play{margin-left:auto;border:1px solid #d4e2d8;background:var(--paper);color:var(--green);width:36px;height:31px;border-radius:9px;display:grid;place-items:center;cursor:pointer;transition:.15s}
+.ayat-play:hover{background:var(--mint-2)}
+.ayat-play .icon{width:14px;height:14px}
+.arab{font-family:'Amiri',serif;font-size:25px;line-height:2.15;direction:rtl;text-align:right;color:var(--ink);margin:2px 0 10px}
+.latin{font-size:12.5px;color:var(--muted);font-style:italic;margin-bottom:6px}
+.trans{font-size:14px;color:var(--ink)}
+
+/* ---------- Bar audio melayang ---------- */
+.audio-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--green);color:#fff;display:flex;align-items:center;gap:11px;padding:9px 14px max(9px,env(safe-area-inset-bottom));box-shadow:0 -6px 22px #1232;transform:translateY(115%);transition:transform .28s ease}
+.audio-bar.show{transform:none}
+.audio-bar .bar-info{flex:1;min-width:0}
+.audio-bar b{font-size:12.5px;display:block;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.audio-bar small{display:block;font-size:10.5px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-btn{border:1px solid #ffffff44;background:#ffffff1a;color:#fff;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;cursor:pointer;flex:0 0 38px;transition:.15s}
+.bar-btn:hover{background:#ffffff2c}
+.bar-btn .icon{width:16px;height:16px}
+body.bar-open{padding-bottom:60px}
+
+@media(max-width:620px){
+  .admin-top{padding:10px 14px}
+  .arab{font-size:23px}
+  .surah-hero .nama-arab{font-size:29px}
+  .quran-toolbar select{flex:0 0 130px}
+  .ayat{padding:12px 13px}
+}
+@media print{ .audio-bar,.admin-top,.quran-toolbar,.last-read,.reader-nav,.qari-row{display:none!important} body{background:#fff} }
+</style>
+</head>
+
+<body class="admin-page">
+
+<!-- Sprite ikon halaman ini -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-quran" viewBox="0 0 24 24"><path d="M2 6h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 6h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/><path d="M12 1l.9 1.7 1.9.3-1.4 1.4.3 1.9-1.7-.9-1.7.9.3-1.9L9.2 3l1.9-.3z"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20 7 4"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4.5" height="16" rx="1"/><rect x="13.5" y="4" width="4.5" height="16" rx="1"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></symbol>
+</svg>
+
+<header class="admin-top no-print">
+  <a href="index.html" class="brand compact">
+    <img src="assets/icon-192.png" alt="Logo masjid">
+    <span><b>MASJID JAMI' ROUDLOTUL FALAH</b><strong>Al-Qur'an Digital</strong><small>Baca &amp; Dengarkan</small></span>
+  </a>
+  <div class="admin-header-actions">
+    <a href="index.html" class="outline-button">← Ke Beranda</a>
+  </div>
+</header>
+
+<main class="admin-wrap">
+
+  <!-- ====== DAFTAR SURAT ====== -->
+  <div id="listView">
+    <div class="admin-welcome">
+      <span class="eyebrow green">AL-QUR'AN DIGITAL</span>
+      <h1>Baca &amp; Dengarkan Al-Qur'an</h1>
+      <p>114 surat lengkap — teks Arab, latin, terjemahan Indonesia, dan murottal 6 qari. <b>Gratis</b>, tanpa login. Surat yang pernah dibuka tersimpan otomatis sehingga tetap bisa dibaca saat <b>offline</b>.</p>
+    </div>
+
+    <div id="lastRead" class="last-read no-print" hidden>
+      <span class="lr-ico"><svg class="icon"><use href="#i-bookmark"/></svg></span>
+      <div><b>Lanjutkan membaca</b><small id="lastReadInfo">—</small></div>
+      <button id="lastReadGo" class="gold-button lr-go">Lanjutkan →</button>
+    </div>
+
+    <div class="quran-toolbar no-print">
+      <div class="search"><input id="searchInput" type="search" placeholder="Cari surat… (nama, nomor, atau arti)" autocomplete="off"></div>
+      <select id="turunSel" aria-label="Filter tempat turun">
+        <option value="semua">Semua</option>
+        <option value="Mekah">Mekah</option>
+        <option value="Madinah">Madinah</option>
+      </select>
+    </div>
+
+    <p id="listStatus" class="list-status">Memuat daftar surat…</p>
+    <div id="surahGrid" class="surah-grid"></div>
+    <p class="src-note">Sumber data &amp; audio murottal: equran.id — layanan terbuka dan gratis untuk umat.</p>
+  </div>
+
+  <!-- ====== PEMBACA SURAT ====== -->
+  <div id="readerView" hidden>
+    <div class="reader-nav no-print">
+      <a href="#/" id="backList" class="outline-button">← Daftar Surat</a>
+      <div class="reader-pn">
+        <button id="prevSurah" class="mini-button">‹ Sebelumnya</button>
+        <button id="nextSurah" class="mini-button">Berikutnya ›</button>
+      </div>
+    </div>
+    <p id="readerStatus" class="list-status" hidden></p>
+    <div id="readerBody"></div>
+  </div>
+
+</main>
+
+<!-- Bar audio melayang -->
+<div id="audioBar" class="audio-bar no-print" hidden>
+  <button id="barToggle" class="bar-btn" aria-label="Jeda / lanjutkan"><svg class="icon"><use href="#i-pause"/></svg></button>
+  <div class="bar-info"><b id="barTitle">—</b><small id="barSub">—</small></div>
+  <button id="barStop" class="bar-btn" aria-label="Hentikan"><svg class="icon"><use href="#i-x"/></svg></button>
+</div>
+
+<script type="module" src="alquran.js?v=10"></script>
+</body>
+</html>
