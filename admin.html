@@ -1,19 +1,129 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14583f"><title>Dashboard Admin</title><link rel="stylesheet" href="style.css"></head><body class="admin-page">
-<header class="admin-top"><a href="index.html" class="brand compact"><span>🕌</span><span><b>Masjid Jami'</b><strong>Roudlotul Falah</strong></span></a><button id="logoutBtn" class="outline-button">Keluar</button></header>
-<main class="admin-wrap"><div class="admin-welcome"><span class="eyebrow green">DASHBOARD PENGELOLA</span><h1>Panel Administrasi</h1><p id="adminInfo">Memeriksa hak akses...</p></div>
-<div id="accessDenied" class="notice" hidden>Akun ini belum terdaftar sebagai admin aktif. Hubungi Super Admin.</div>
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14583f">
+<title>Dashboard Admin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="admin-page">
+
+<header class="admin-top">
+
+<a href="index.html" class="brand compact">
+<span>🕌</span>
+<span>
+<b>Masjid Jami'</b>
+<strong>Roudlotul Falah</strong>
+</span>
+</a>
+
+<div class="admin-header-actions">
+<a href="index.html" class="outline-button">
+← Kembali ke Beranda
+</a>
+
+<button id="logoutBtn" class="outline-button">
+Keluar / Logout
+</button>
+</div>
+
+</header>
+
+<main class="admin-wrap">
+
+<div class="admin-welcome">
+<span class="eyebrow green">DASHBOARD PENGELOLA</span>
+<h1>Panel Administrasi</h1>
+<p id="adminInfo">Memeriksa hak akses...</p>
+</div>
+
+<div id="accessDenied" class="notice" hidden>
+Akun ini belum terdaftar sebagai admin aktif. Hubungi Super Admin.
+</div>
+
 <div id="adminApp" hidden>
+
 <div class="admin-tabs" id="moduleTabs"></div>
-<section class="admin-panel"><h2 id="moduleTitle">Kelola Data</h2><p id="moduleHelp">Tambahkan dan kelola informasi masjid.</p>
+
+<section class="admin-panel">
+<h2 id="moduleTitle">Kelola Data</h2>
+<p id="moduleHelp">Tambahkan dan kelola informasi masjid.</p>
+
 <form id="recordForm" class="record-form">
+
 <input type="hidden" id="recordId">
-<label>Judul / Nama<input id="judul" required maxlength="120" placeholder="Contoh: Kajian Ahad Pagi"></label>
-<label>Deskripsi / Keterangan<textarea id="deskripsi" rows="3" placeholder="Tuliskan informasi..."></textarea></label>
-<div class="form-row"><label>Tanggal<input id="tanggal" type="date"></label><label>Lokasi / Jabatan<input id="lokasi" placeholder="Opsional"></label></div>
-<div id="financeFields" hidden><div class="form-row"><label>Jenis<select id="jenis"><option value="pemasukan">Pemasukan</option><option value="pengeluaran">Pengeluaran</option></select></label><label>Nominal (Rp)<input id="nominal" type="number" min="0" step="1000"></label></div><label>Status<select id="status"><option value="menunggu">Menunggu persetujuan</option><option value="disetujui">Disetujui</option></select></label></div>
-<label>Foto (opsional)<input id="fotoFile" type="file" accept="image/*"></label>
-<div class="form-actions"><button class="primary-button" type="submit">Simpan Data</button><button class="outline-button" id="resetBtn" type="button">Bersihkan</button></div><p id="formMessage" class="message"></p>
-</form></section>
-<section class="admin-panel"><h2>Data Tersimpan</h2><div id="recordList" class="admin-record-list"></div></section>
-<div class="notice">Catatan: akun dan peran admin dikelola oleh Super Admin. Jangan membagikan password. Perubahan data keuangan harus mengikuti prosedur persetujuan pengurus.</div>
-</div></main><script type="module" src="admin.js"></script></body></html>
+
+<label>Judul / Nama
+<input id="judul" required maxlength="120" placeholder="Contoh: Kajian Ahad Pagi">
+</label>
+
+<label>Deskripsi / Keterangan
+<textarea id="deskripsi" rows="3" placeholder="Tuliskan informasi..."></textarea>
+</label>
+
+<div class="form-row">
+<label>Tanggal
+<input id="tanggal" type="date">
+</label>
+<label>Lokasi / Jabatan
+<input id="lokasi" placeholder="Opsional">
+</label>
+</div>
+
+<div id="financeFields" hidden>
+
+<div class="form-row">
+<label>Jenis
+<select id="jenis">
+<option value="pemasukan">Pemasukan</option>
+<option value="pengeluaran">Pengeluaran</option>
+</select>
+</label>
+
+<label>Nominal (Rp)
+<input id="nominal" type="number" min="0" step="1000">
+</label>
+</div>
+
+<label>Status
+<select id="status">
+<option value="menunggu">Menunggu persetujuan</option>
+<option value="disetujui">Disetujui</option>
+</select>
+</label>
+
+</div>
+
+<label>Foto (opsional)
+<input id="fotoFile" type="file" accept="image/*">
+</label>
+
+<div class="form-actions">
+<button class="primary-button" type="submit">Simpan Data</button>
+<button class="outline-button" id="resetBtn" type="button">Bersihkan</button>
+</div>
+
+<p id="formMessage" class="message"></p>
+
+</form>
+</section>
+
+<section class="admin-panel">
+<h2>Data Tersimpan</h2>
+<div id="recordList" class="admin-record-list"></div>
+</section>
+
+<div class="notice">
+Catatan: akun dan peran admin dikelola oleh Super Admin. Jangan membagikan password. Perubahan data keuangan harus mengikuti prosedur persetujuan pengurus.
+</div>
+
+</div>
+</main>
+
+<script type="module" src="admin.js"></script>
+
+</body>
+</html>
