@@ -6,17 +6,17 @@
      sehingga cache per tanggal tetap segar)
    - Firebase Realtime Database : tidak disentuh (WebSocket/XHR langsung ke jaringan) */
 
-const CACHE_NAME = "masjid-roudlotul-falah-v7";
+const CACHE_NAME = "masjid-roudlotul-falah-v8";
 const CORE = [
   "./",
   "./index.html",
   "./offline.html",
   "./login.html",
   "./admin.html",
-  "./style.css?v=7",
-  "./app.js?v=7",
-  "./admin.js?v=7",
-  "./login.js?v=7",
+  "./style.css?v=8",
+  "./app.js?v=8",
+  "./admin.js?v=8",
+  "./login.js?v=8",
   "./firebase-config.js",
   "./manifest.json",
   "./assets/icon-192.png",
