@@ -245,9 +245,17 @@ Akun ini belum terdaftar sebagai admin aktif. Hubungi Super Admin.
 <!-- Panel Donasi: laporan masuk -->
 <section class="admin-panel" id="donasiMasukPanel" hidden>
 <h2>Laporan Donasi Masuk</h2>
-<p>Laporan yang dikirim jamaah lewat halaman Donasi. Periksa bukti transfer dengan mengetuk gambar, lalu catat ke buku kas. Laporan yang dicatat/hapus hilang dari daftar ini.</p>
+<p>Laporan jamaah dari halaman Donasi. Ketuk gambar bukti untuk memperbesar. Klik <b>Verifikasi &amp; Terbitkan</b> untuk memproses sekaligus: ① donasi tampil di Papan Donasi Publik (hasil-donasi.html), ② tercatat di buku kas sebagai pemasukan disetujui, ③ status di HP jamaah berubah otomatis menjadi "Terverifikasi". Tombol <b>Hapus</b> untuk laporan tidak valid — status di HP jamaah menjadi "Tidak dapat diproses".</p>
 <p class="rek-count" id="masukCount"></p>
 <div id="masukList" class="admin-record-list"></div>
+</section>
+
+<!-- Panel Donasi: terbit (publik) -->
+<section class="admin-panel" id="donasiTerbitPanel" hidden>
+<h2>Papan Donasi Publik — Terverifikasi</h2>
+<p>Semua donasi di daftar ini tampil publik di <a href="hasil-donasi.html" target="_blank" rel="noopener" style="color:var(--green-2);font-weight:800">hasil-donasi.html</a> (hanya nama, nominal, tanggal — tanpa bukti transfer). Tombol <b>Turunkan</b> menyembunyikan donasi dari papan publik; catatan di buku kas tetap ada.</p>
+<p class="rek-count" id="terbitCount"></p>
+<div id="terbitList" class="admin-record-list"></div>
 </section>
 
 <div id="buktiViewer" hidden style="position:fixed;inset:0;z-index:99;background:rgba(6,32,22,.92);display:grid;place-items:center;padding:18px">
@@ -262,7 +270,7 @@ Catatan: akun dan peran admin dikelola oleh Super Admin. Jangan membagikan passw
 </div>
 </main>
 
-<script type="module" src="admin.js?v=10"></script>
+<script type="module" src="admin.js?v=11"></script>
 
 </body>
 </html>
