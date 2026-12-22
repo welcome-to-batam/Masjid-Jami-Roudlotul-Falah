@@ -224,7 +224,7 @@ function initOffline() {
 function initScroll() {
   const links = [...document.querySelectorAll(".bottom-nav a")];
   const setActive = (spy) => links.forEach(a => a.classList.toggle("active", a.dataset.spy === spy));
-  const map = [["sholat", "sholat"], ["kegiatan", "kegiatan"]];
+  const map = [["sholat", "sholat"]];
   const obs = new IntersectionObserver(entries => {
     entries.forEach(en => { if (en.isIntersecting) { const hit = map.find(m => m[0] === en.target.id); if (hit) setActive(hit[1]); } });
   }, { rootMargin: "-45% 0px -50% 0px" });
