@@ -132,9 +132,28 @@
 .rw-row{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 13px;margin-bottom:8px;background:var(--paper)}
 .rw-row b{color:var(--green);font-size:13.5px}
 .rw-row small{display:block;color:var(--muted);font-size:11px;margin-top:1px}
-.rw-badge{background:#fdf3dd;color:#8a6a1f;border-radius:8px;padding:3px 10px;font-size:10.5px;font-weight:900;white-space:nowrap}
+.rw-badge{display:inline-flex;align-items:center;gap:5px;background:#fdf3dd;color:#8a6a1f;border-radius:8px;padding:3px 10px;font-size:10.5px;font-weight:900;white-space:nowrap;flex:none}
+.rw-badge .icon{width:11px;height:11px}
+.rw-badge.ok{background:#e5f5e9;color:#17623e}
+.rw-badge.tolak{background:#fbeaea;color:#a33b37}
+.rw-live{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;color:var(--muted);margin-top:6px}
+.rw-live i{width:7px;height:7px;border-radius:50%;background:#1fa855;animation:rwPulse 1.6s ease infinite}
+@keyframes rwPulse{0%,100%{opacity:1}50%{opacity:.25}}
 .rw-clear{border:0;background:none;color:#a33b37;font:inherit;font-size:11.5px;font-weight:900;cursor:pointer;padding:2px 0;display:inline-flex;align-items:center;gap:5px}
 .rw-clear .icon{width:12px;height:12px}
+
+/* ---------- Banner papan donasi publik ---------- */
+.board-banner{display:flex;align-items:center;gap:13px;background:linear-gradient(135deg,var(--green-3),var(--green-2));color:#fff;border-radius:16px;padding:16px;margin:16px 0;box-shadow:var(--shadow);transition:.2s;position:relative;overflow:hidden}
+.board-banner::after{content:"";position:absolute;right:-46px;top:-46px;width:130px;height:130px;border-radius:50%;background:rgba(233,189,84,.16)}
+.board-banner:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift)}
+.bb-ico{width:44px;height:44px;border-radius:12px;background:#ffffff1f;border:1px solid #ffffff38;display:grid;place-items:center;flex:none}
+.bb-ico .icon{width:21px;height:21px;color:var(--gold-2)}
+.bb-txt{flex:1;min-width:0;position:relative;z-index:1}
+.bb-txt b{display:block;font-size:14px;color:#fff}
+.bb-txt small{display:block;font-size:11px;color:#d6e8dc;margin-top:2px;line-height:1.5}
+.bb-btn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--gold),#d8a83e);color:var(--gold-ink);border-radius:20px;padding:9px 14px;font-size:12px;font-weight:900;flex:none;position:relative;z-index:1}
+.bb-btn .icon{width:13px;height:13px}
+@media(max-width:560px){.board-banner{flex-wrap:wrap}.bb-txt{flex:1 1 calc(100% - 60px)}.bb-btn{margin-left:57px}}
 
 /* ---------- Responsif ---------- */
 @media(max-width:620px){
@@ -160,6 +179,7 @@ body.admin-page{overflow-x:clip}
   <symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.98 0L21 7"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></symbol>
   <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></symbol>
   <symbol id="i-arrow-left" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></symbol>
@@ -181,6 +201,7 @@ body.admin-page{overflow-x:clip}
   </a>
   <div class="admin-header-actions">
     <a href="index.html" class="outline-button">← Ke Beranda</a>
+    <a href="hasil-donasi.html" class="outline-button">Papan Donasi</a>
     <a href="keuangan.html" class="outline-button">Buku Kas Digital</a>
   </div>
 </header>
@@ -261,7 +282,7 @@ body.admin-page{overflow-x:clip}
   <!-- Form donasi -->
   <section class="panel" id="formPanel">
     <h2><svg class="icon"><use href="#i-donasi"/></svg> Form Donasi</h2>
-    <p class="sub">Laporan Anda akan diterima bendahara dan diverifikasi sebelum dicatat di buku kas. Data donatur tidak dipublikasikan.</p>
+    <p class="sub">Laporan Anda diterima bendahara untuk diverifikasi. Setelah terverifikasi, <b>nama &amp; nominal</b> Anda otomatis tampil di Papan Donasi Publik (bukti transfer tidak pernah dipublikasikan) sebagai motivasi jamaah lain. Tulis "Hamba Allah" bila ingin anonim.</p>
     <div class="dn-steps">
       <div class="dn-step"><i>1</i><span>Isi Data Donatur</span></div>
       <div class="dn-step"><i>2</i><span>Transfer / Scan QRIS</span></div>
@@ -270,7 +291,7 @@ body.admin-page{overflow-x:clip}
     </div>
 
     <form id="donasiForm" class="dform record-form" novalidate>
-      <label>Nama Donatur <small style="font-weight:700;color:var(--muted)">(kosongkan bila ingin ditulis "Hamba Allah")</small>
+      <label>Nama Donatur <small style="font-weight:700;color:var(--muted)">(kosongkan untuk "Hamba Allah" — nama tampil di papan donasi setelah verifikasi)</small>
         <input id="dNama" type="text" maxlength="80" placeholder="Hamba Allah" autocomplete="name">
       </label>
 
@@ -314,11 +335,12 @@ body.admin-page{overflow-x:clip}
   <section class="panel center-panel" id="successPanel" hidden>
     <div class="ok-ico"><svg class="icon"><use href="#i-check"/></svg></div>
     <h3>Jazakumullahu Khairan!</h3>
-    <p>Laporan donasi Anda telah terkirim ke bendahara. Setelah bukti transfer diverifikasi, donasi dicatat resmi di <b>Buku Kas Digital</b>. Barakallahu fiik.</p>
+    <p>Laporan donasi Anda telah terkirim ke bendahara. Status di <b>Riwayat</b> berubah otomatis menjadi "Terverifikasi" begitu bendahara memeriksa bukti transfer — tanpa perlu memuat ulang halaman. Barakallahu fiik.</p>
     <div class="suc-detail" id="sucDetail"></div>
     <div class="panel-actions">
       <a id="sucWa" class="wa-btn" href="#" target="_blank" rel="noopener" hidden><svg class="icon"><use href="#i-phone"/></svg> Konfirmasi via WhatsApp</a>
-      <button id="sucAgain" class="outline-button" type="button"><svg class="icon" style="width:13px;height:13px;display:inline-block;vertical-align:-2px"><use href="#i-refresh"/></svg> Donasi Lagi</button>
+      <a href="hasil-donasi.html" class="outline-button"><svg class="icon" style="width:13px;height:13px;display:inline-block;vertical-align:-2px"><use href="#i-heart"/></svg> Lihat Papan Donasi</a>
+      <button id="sucAgain" class="primary-button" type="button"><svg class="icon" style="width:13px;height:13px;display:inline-block;vertical-align:-2px"><use href="#i-refresh"/></svg> Donasi Lagi</button>
     </div>
   </section>
 
@@ -336,15 +358,23 @@ body.admin-page{overflow-x:clip}
   <!-- Riwayat laporan -->
   <section class="panel" id="riwayatPanel" hidden>
     <h2><svg class="icon"><use href="#i-clock"/></svg> Riwayat Laporan Donasi Anda</h2>
-    <p class="sub">Tersimpan di perangkat ini (tidak terlihat oleh orang lain). Status menjadi "dicatat" setelah bendahara memverifikasi.</p>
+    <p class="sub">Tersimpan di perangkat ini (tidak terlihat orang lain). Status diperbarui <b>otomatis &amp; langsung</b> dari bendahara.</p>
     <div id="riwayatList"></div>
+    <span class="rw-live"><i></i> Sinkron langsung dengan bendahara — status berubah tanpa muat ulang</span>
     <button id="riwayatClear" class="rw-clear" type="button" hidden><svg class="icon"><use href="#i-trash"/></svg> Bersihkan riwayat</button>
   </section>
+
+  <!-- Papan donasi publik -->
+  <a class="board-banner" href="hasil-donasi.html">
+    <span class="bb-ico"><svg class="icon"><use href="#i-heart"/></svg></span>
+    <span class="bb-txt"><b>Papan Hasil Semua Donasi</b><small>Lihat rekap semua donasi yang telah terverifikasi bendahara — semoga menjadi penyemangat dan daya tarik amal bagi jamaah lain.</small></span>
+    <span class="bb-btn">Lihat Hasil<svg class="icon"><use href="#i-arrow-right"/></svg></span>
+  </a>
 
   <p class="notice">Catatan: donasi tunai tetap dapat diserahkan ke <b>kotak amal masjid</b>. Laporan melalui halaman ini diperuntukkan bagi donasi transfer. Semua laporan diverifikasi bendahara sebelum dicatat ke buku kas.</p>
 
 </main>
 
-<script type="module" src="donasi.js?v=10"></script>
+<script type="module" src="donasi.js?v=11"></script>
 </body>
 </html>
