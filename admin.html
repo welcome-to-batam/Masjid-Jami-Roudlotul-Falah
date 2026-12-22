@@ -9,6 +9,15 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="stylesheet" href="style.css?v=9">
+<style>
+/* ---------- Panel Donasi (khusus dashboard) ---------- */
+.bukti-thumb{width:78px;height:58px;object-fit:cover;border-radius:8px;border:1px solid var(--line);margin-top:8px;cursor:zoom-in;display:block;background:#fff}
+#masukList .admin-record{flex-wrap:wrap}
+#masukList .admin-record>div:first-child{flex:1;min-width:220px}
+.rek-count{font-size:11px;font-weight:800;color:var(--muted);margin:0 0 10px}
+.hr-dash{border:none;border-top:1.5px dashed var(--line);margin:22px 0 16px}
+.admin-panel h3{color:var(--green);font-size:16px;margin:0 0 4px}
+</style>
 </head>
 
 <body class="admin-page">
@@ -180,6 +189,72 @@ Akun ini belum terdaftar sebagai admin aktif. Hubungi Super Admin.
 <div id="recordList" class="admin-record-list"></div>
 </section>
 
+<!-- Panel Donasi: rekening & QRIS -->
+<section class="admin-panel" id="donasiPanel" hidden>
+<h2>Rekening &amp; QRIS Donasi</h2>
+<p>Rekening dan QR yang disimpan di sini <b>langsung tampil di halaman Donasi milik jamaah</b> (tombol "Tampilkan Rekening &amp; QR"). Gunakan rekening resmi masjid, bukan rekening pribadi.</p>
+
+<form id="rekForm" class="record-form">
+<input type="hidden" id="rekId">
+
+<div class="form-row">
+<label>Nama Bank / E-Wallet
+<input id="rekBank" maxlength="40" placeholder="cth: BSI / Bank Syariah Indonesia" required>
+</label>
+<label>Nomor Rekening
+<input id="rekNomor" maxlength="30" placeholder="cth: 7123456789" required>
+</label>
+</div>
+
+<label>Atas Nama
+<input id="rekAtasNama" maxlength="60" placeholder="cth: DKM Masjid Roudlotul Falah" required>
+</label>
+
+<label>Foto QRIS / QR (opsional — tampil di samping nomor rekening)
+<input id="rekQrFile" type="file" accept="image/*">
+</label>
+
+<div id="rekQrPreview" hidden>
+<img id="rekQrImg" alt="Pratinjau QR" style="max-width:150px;max-height:150px;border:1px solid var(--line);border-radius:10px;background:#fff;display:block;margin-top:6px">
+<button type="button" id="rekQrRemove" class="mini-button danger" style="margin-top:7px">Buang QR ini</button>
+</div>
+
+<div class="form-actions">
+<button class="primary-button" type="submit" id="rekSaveBtn">Simpan Rekening</button>
+<button class="outline-button" type="button" id="rekResetBtn">Bersihkan</button>
+</div>
+<p id="rekMessage" class="message" aria-live="polite"></p>
+</form>
+
+<p class="rek-count" id="rekCount"></p>
+<div id="rekList" class="admin-record-list"></div>
+
+<hr class="hr-dash">
+
+<h3>Notifikasi WhatsApp (opsional)</h3>
+<p>Isi nomor WhatsApp bendahara/pengurus agar jamaah mendapat tombol "Konfirmasi via WhatsApp" setelah mengirim donasi. Kosongkan dan simpan untuk menyembunyikan tombol tersebut.</p>
+<form id="waForm" class="record-form" style="max-width:400px">
+<label>Nomor WhatsApp
+<input id="waInput" inputmode="numeric" placeholder="cth: 081234567890">
+</label>
+<div class="form-actions"><button class="primary-button" type="submit">Simpan Nomor</button></div>
+<p id="waMessage" class="message" aria-live="polite"></p>
+</form>
+</section>
+
+<!-- Panel Donasi: laporan masuk -->
+<section class="admin-panel" id="donasiMasukPanel" hidden>
+<h2>Laporan Donasi Masuk</h2>
+<p>Laporan yang dikirim jamaah lewat halaman Donasi. Periksa bukti transfer dengan mengetuk gambar, lalu catat ke buku kas. Laporan yang dicatat/hapus hilang dari daftar ini.</p>
+<p class="rek-count" id="masukCount"></p>
+<div id="masukList" class="admin-record-list"></div>
+</section>
+
+<div id="buktiViewer" hidden style="position:fixed;inset:0;z-index:99;background:rgba(6,32,22,.92);display:grid;place-items:center;padding:18px">
+<button id="buktiClose" aria-label="Tutup" style="position:absolute;top:16px;right:16px;background:#ffffff22;border:0;color:#fff;width:42px;height:42px;border-radius:50%;font-size:18px;cursor:pointer">✕</button>
+<img id="buktiImg" style="max-width:min(92vw,700px);max-height:84vh;border-radius:14px" alt="Bukti transfer donasi diperbesar">
+</div>
+
 <div class="notice">
 Catatan: akun dan peran admin dikelola oleh Super Admin. Jangan membagikan password. Perubahan data keuangan harus mengikuti prosedur persetujuan pengurus.
 </div>
@@ -187,7 +262,7 @@ Catatan: akun dan peran admin dikelola oleh Super Admin. Jangan membagikan passw
 </div>
 </main>
 
-<script type="module" src="admin.js?v=9"></script>
+<script type="module" src="admin.js?v=10"></script>
 
 </body>
 </html>
