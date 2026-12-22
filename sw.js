@@ -6,7 +6,7 @@
      sehingga cache per tanggal tetap segar)
    - Firebase Realtime Database : tidak disentuh (WebSocket/XHR langsung ke jaringan) */
 
-const CACHE_NAME = "masjid-roudlotul-falah-v12";
+const CACHE_NAME = "masjid-roudlotul-falah-v13";
 const CORE = [
   "./",
   "./index.html",
@@ -15,9 +15,15 @@ const CORE = [
   "./admin.html",
   "./keuangan.html",
   "./keuangan.js?v=9",
+  "./khotib.html",
+  "./khotib.js?v=10",
+  "./alquran.html",
+  "./alquran.js?v=10",
+  "./donasi.html",
+  "./donasi.js?v=10",
   "./style.css?v=9",
-  "./app.js?v=9",
-  "./admin.js?v=9",
+  "./app.js?v=12",
+  "./admin.js?v=10",
   "./login.js?v=9",
   "./firebase-config.js",
   "./manifest.json",
@@ -41,7 +47,7 @@ self.addEventListener("activate", e => {
   );
 });
 
-const CACHEABLE_CROSS_ORIGIN = ["fonts.googleapis.com", "fonts.gstatic.com", "api.aladhan.com"];
+const CACHEABLE_CROSS_ORIGIN = ["fonts.googleapis.com", "fonts.gstatic.com", "api.aladhan.com", "equran.id"];
 
 self.addEventListener("fetch", e => {
   const req = e.request;
