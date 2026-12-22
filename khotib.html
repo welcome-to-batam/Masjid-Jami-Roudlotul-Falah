@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#14583f">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Jadwal khotib khutbah Jumat Masjid Jami' Roudlotul Falah Campurejo Panceng Gresik — nama khatib, tema khutbah, dan status konfirmasi.">
+<title>Jadwal Khotib Jum'at — Masjid Jami' Roudlotul Falah</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=9">
+
+<style>
+/* ---------- Jadwal Khotib (khusus halaman ini) ---------- */
+.change-note{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#fffaf0,#fdf3dd);border:1px solid #f0dfb5;border-radius:14px;padding:12px 15px;margin:16px 0;font-size:12.5px;color:#6b5624;box-shadow:var(--shadow)}
+.change-note .icon{width:16px;height:16px;flex:0 0 16px;color:#8a6a1f}
+.change-note b{color:#8a6a1f}
+
+.kh-stats{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
+.kh-chip{display:flex;align-items:center;gap:9px;background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:9px 14px;box-shadow:var(--shadow)}
+.kh-chip .icon{width:15px;height:15px;color:var(--green-2)}
+.kh-chip b{font-size:16px;color:var(--green);font-variant-numeric:tabular-nums}
+.kh-chip small{font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.3px}
+.kh-chip.gold .icon{color:#a27a27}
+.kh-chip.gold b{color:#a27a27}
+
+.filter-bar{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:16px 0}
+.filter-bar label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:900;color:var(--green)}
+.filter-bar input,.filter-bar select{border:1px solid #d7e4db;border-radius:10px;padding:9px 11px;font:inherit;font-size:13px;color:var(--ink);background:#fcfefc}
+.filter-bar input:focus,.filter-bar select:focus{border-color:var(--green-2);outline:none;box-shadow:0 0 0 3px #14583f1a}
+.filter-bar .grow{flex:1;min-width:180px}
+
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);margin:16px 0}
+.panel h2{color:var(--green);font-size:17px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.panel h2 .icon{width:18px;height:18px}
+.panel>.sub{font-size:12px;color:var(--muted);margin:0 0 14px}
+
+/* ---------- Kartu jadwal ---------- */
+.slot{display:flex;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:13px 14px;margin:10px 0;box-shadow:var(--shadow);scroll-margin-top:92px}
+.slot.now{border-color:var(--gold);box-shadow:0 0 0 2px #e9bd5440, var(--shadow);background:linear-gradient(135deg,#fffdf7,var(--paper) 55%)}
+.slot-date{flex:0 0 52px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--mint);border-radius:12px;padding:8px 4px;align-self:stretch}
+.slot-date small{font-size:9.5px;font-weight:900;letter-spacing:.8px;color:var(--green-2)}
+.slot-date b{font-size:20px;line-height:1.1;color:var(--green);font-variant-numeric:tabular-nums}
+.slot.old .slot-date{background:#f2f5f3}
+.slot.old .slot-date small,.slot.old .slot-date b{color:var(--muted)}
+.slot-body{flex:1;min-width:0}
+.slot-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.slot-name{font-weight:900;color:var(--green);font-size:14.5px;line-height:1.35;word-break:break-word}
+.slot.old .slot-name{color:var(--ink)}
+.now-badge{background:linear-gradient(135deg,var(--gold),#d8a83e);color:var(--gold-ink);font-size:9.5px;font-weight:900;letter-spacing:.5px;border-radius:20px;padding:3px 10px;white-space:nowrap}
+.slot-chips{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:6px}
+.badge{display:inline-block;border-radius:8px;padding:2px 9px;font-size:11px;font-weight:800;white-space:nowrap}
+.badge.b-ok{background:#e5f5e9;color:#17623e}
+.badge.b-wait{background:#fdf3dd;color:#8a6a1f}
+.badge.b-change{background:#fbeaea;color:#a33b37}
+.meta-chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:var(--muted);background:#f2f5f3;border-radius:8px;padding:2px 9px}
+.meta-chip .icon{width:11px;height:11px}
+.slot-tema,.slot-note{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;color:var(--ink);margin-top:7px;line-height:1.45}
+.slot-tema .icon,.slot-note .icon{width:13px;height:13px;flex:0 0 13px;margin-top:2px;color:var(--green-2)}
+.slot-note{color:var(--muted);font-size:12px}
+.slot-note .icon{color:var(--muted)}
+.slot-actions{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+.slot-actions .icon{width:11px;height:11px;vertical-align:-1px}
+.empty-box{text-align:center;padding:26px 16px;color:var(--muted);font-size:12.5px;border:1.5px dashed #c9d9ce;border-radius:14px;margin:10px 0}
+.empty-box b{color:var(--green);display:block;margin-bottom:4px;font-size:13px}
+
+/* ---------- Form kelola ---------- */
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.form-grid label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:900;color:var(--green)}
+.form-grid input,.form-grid select,.form-grid textarea{border:1px solid #d7e4db;border-radius:10px;padding:10px 12px;font:inherit;font-size:13.5px;background:#fcfefc;color:var(--ink);width:100%;box-sizing:border-box}
+.form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus{border-color:var(--green-2);outline:none;box-shadow:0 0 0 3px #14583f1a}
+.form-grid textarea{resize:vertical;min-height:52px}
+.form-grid .full{grid-column:1/-1}
+.form-actions{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}
+
+/* ---------- Responsif HP ---------- */
+@media(max-width:620px){
+  .admin-top{padding:10px 14px}
+  .admin-header-actions{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:7px}
+  .admin-header-actions .outline-button,.admin-header-actions .primary-button{width:100%;min-width:0;padding:9px 6px;font-size:12px;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:5px}
+  .panel{padding:15px 14px}
+  .form-grid{grid-template-columns:1fr}
+  .slot{padding:11px 11px;gap:10px}
+  .slot-date{flex:0 0 46px}
+  .slot-date b{font-size:17px}
+  .slot-name{font-size:13.5px}
+}
+body.admin-page{overflow-x:clip}
+
+/* ---------- Cetak ---------- */
+.print-kop,.print-sign,.print-meta{display:none}
+#printArea{display:none}
+@media print{
+  @page{size:A4 portrait;margin:14mm}
+  body{background:#fff;height:auto}
+  html{background:#fff}
+  .no-print{display:none!important}
+  #printArea{display:block}
+  .admin-wrap{max-width:none;padding:0}
+  .print-kop{display:flex;align-items:center;gap:14px;border-bottom:3px double #14583f;padding-bottom:10px;margin-bottom:12px}
+  .print-kop img{width:58px;height:58px;object-fit:contain}
+  .print-kop .mid{flex:1;text-align:center}
+  .print-kop h1{font-size:16pt;margin:0;color:#14583f;letter-spacing:.5px}
+  .print-kop p{margin:2px 0 0;font-size:10pt;color:#444}
+  .print-title{text-align:center;margin:10px 0 14px}
+  .print-title h2{font-size:13pt;margin:0;color:#000}
+  .print-title p{font-size:10.5pt;margin:2px 0 0;color:#333}
+  .print-table{width:100%;border-collapse:collapse;font-size:10.5pt}
+  .print-table th{background:#14583f;color:#fff;padding:8px 9px;font-size:9.5pt;text-align:left;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .print-table td{padding:7px 9px;border-bottom:1px solid #d7e4db;vertical-align:top}
+  .print-note{font-size:9.5pt;color:#555;margin:12px 0 0;font-style:italic}
+  .print-sign{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:26px;font-size:10.5pt;text-align:center;page-break-inside:avoid}
+  .print-sign .sig b{display:block;font-weight:700}
+  .print-sign .sig .space{height:52px}
+  .print-sign .sig .name{border-top:1.5px solid #000;display:inline-block;min-width:200px;padding-top:3px}
+  .print-meta{font-size:9.5pt;color:#555;margin-top:14px;display:flex;justify-content:space-between}
+}
+</style>
+</head>
+
+<body class="admin-page">
+
+<!-- Sprite ikon halaman ini -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-mosque" viewBox="0 0 24 24"><path d="M12 2.5c-3.2 2.4-5.8 4.3-5.8 7.3h11.6c0-3-2.6-4.9-5.8-7.3z"/><path d="M4.5 21v-8.5"/><path d="M19.5 21v-8.5"/><path d="M4.5 12.5h15"/><path d="M10 21v-3.5a2 2 0 0 1 4 0V21"/><path d="M2 21h20"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 3v5h5"/><path d="M3.05 13a9 9 0 1 0 .5-5.5L3 8"/><polyline points="12 7 12 12 15 14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+</svg>
+
+<header class="admin-top no-print">
+  <a href="index.html" class="brand compact">
+    <img src="assets/icon-192.png" alt="Logo masjid">
+    <span><b>MASJID JAMI' ROUDLOTUL FALAH</b><strong>Jadwal Khotib Jum'at</strong><small>Dokumentasi &amp; Konfirmasi</small></span>
+  </a>
+  <div class="admin-header-actions">
+    <a href="index.html" class="outline-button">← Ke Beranda</a>
+    <button id="printBtn" class="outline-button" hidden><svg class="icon" style="width:13px;height:13px;display:inline-block;vertical-align:-2px"><use href="#i-print"/></svg> Cetak Jadwal</button>
+    <button id="addBtn" class="primary-button" hidden><svg class="icon" style="width:13px;height:13px;display:inline-block;vertical-align:-2px"><use href="#i-plus"/></svg> Tambah Jadwal</button>
+  </div>
+</header>
+
+<main class="admin-wrap">
+
+  <div class="admin-welcome no-print">
+    <span class="eyebrow green">DOKUMENTASI KHUTBAH JUMAT</span>
+    <h1>Jadwal Khotib Jum'at</h1>
+    <p>Daftar khatib yang akan dan pernah memimpin khutbah Jumat di Masjid Jami' Roudlotul Falah, lengkap dengan tema khutbah dan status konfirmasi.</p>
+  </div>
+
+  <div class="change-note no-print">
+    <svg class="icon"><use href="#i-info"/></svg>
+    <span><b>Jadwal dapat berubah sewaktu-waktu.</b> Perubahan khatib atau tema akan segera diperbarui pengurus di halaman ini. Silakan pantau sebelum Jumat.</span>
+  </div>
+
+  <div class="kh-stats no-print">
+    <span class="kh-chip"><svg class="icon"><use href="#i-mic"/></svg><span><b id="stDatang">—</b> <small>JUMAT MENDATANG</small></span></span>
+    <span class="kh-chip gold"><svg class="icon"><use href="#i-check"/></svg><span><b id="stConf">—</b> <small>TERKONFIRMASI</small></span></span>
+    <span class="kh-chip"><svg class="icon"><use href="#i-history"/></svg><span><b id="stRiwayat">—</b> <small>RIWAYAT KHOTIB</small></span></span>
+  </div>
+
+  <p id="adminNotice" class="notice no-print">Tombol <b>Tambah Jadwal</b>, <b>Ubah</b>, dan <b>Cetak</b> hanya muncul untuk pengurus (sekretaris, ketua DKM, atau super admin) yang sedang login.</p>
+
+  <!-- Form kelola (admin) -->
+  <section class="panel no-print" id="formPanel" hidden>
+    <h2><svg class="icon"><use href="#i-plus"/></svg> <span id="formTitle">Tambah Jadwal Khotib</span></h2>
+    <p class="sub">Tanggal otomatis mengarah ke Jumat berikutnya. Tema boleh diisi kosong bila belum disepakati.</p>
+    <div class="form-grid">
+      <label>Tanggal Jumat
+        <input id="fTanggal" type="date" required>
+      </label>
+      <label>Nama Khatib
+        <input id="fKhatib" type="text" placeholder="cth: Ust. Ahmad Fauzi, Lc." maxlength="80">
+      </label>
+      <label class="full">Tema Khutbah <small style="font-weight:700;color:var(--muted)">(opsional)</small>
+        <input id="fTema" type="text" placeholder="cth: Menjaga Lisan di Era Digital" maxlength="120">
+      </label>
+      <label>Status Konfirmasi
+        <select id="fStatus">
+          <option value="menunggu">Menunggu Konfirmasi</option>
+          <option value="terkonfirmasi">Terkonfirmasi</option>
+          <option value="perubahan">Perubahan Jadwal</option>
+        </select>
+      </label>
+      <label>Waktu Khutbah <small style="font-weight:700;color:var(--muted)">(opsional)</small>
+        <input id="fJam" type="text" placeholder="cth: 11.45 WIB" maxlength="24">
+      </label>
+      <label class="full">Keterangan <small style="font-weight:700;color:var(--muted)">(opsional)</small>
+        <textarea id="fCatatan" rows="2" placeholder="cth: khatib cadangan Ust. Zainuddin; bertempat di tribun utama" maxlength="200"></textarea>
+      </label>
+    </div>
+    <div class="form-actions">
+      <button id="formSave" class="primary-button">Simpan Jadwal</button>
+      <button id="formCancel" class="outline-button">Batal</button>
+    </div>
+  </section>
+
+  <!-- Filter -->
+  <div class="filter-bar no-print">
+    <label class="grow">Cari khatib / tema
+      <input id="searchInput" type="search" placeholder="Misal: Fauzi, lisan, sedekah…">
+    </label>
+    <label>Tahun riwayat
+      <select id="yearSel"><option value="semua">Semua tahun</option></select>
+    </label>
+  </div>
+
+  <!-- Daftar -->
+  <div id="listArea" class="no-print">
+    <section class="panel">
+      <h2><svg class="icon"><use href="#i-mic"/></svg> Jumat Mendatang</h2>
+      <p class="sub">Diurutkan dari Jumat terdekat. Jumat terdekat ditandai khusus.</p>
+      <div id="upcomingList"><div class="empty-box"><b>Memuat jadwal…</b></div></div>
+    </section>
+    <section class="panel">
+      <h2><svg class="icon"><use href="#i-history"/></svg> Riwayat Khotib</h2>
+      <p class="sub">Dokumentasi khutbah Jumat yang telah berlalu.</p>
+      <div id="pastList"></div>
+    </section>
+  </div>
+
+  <!-- Area cetak (muncul hanya saat dicetak) -->
+  <section id="printArea">
+    <div class="print-kop">
+      <img id="kopLogo" src="assets/icon-192.png" alt="Logo masjid">
+      <div class="mid">
+        <h1 id="kopName">MASJID JAMI' ROUDLOTUL FALAH</h1>
+        <p id="kopAddress">Campurejo, Kecamatan Panceng, Kabupaten Gresik, Jawa Timur.</p>
+      </div>
+      <span style="width:58px"></span>
+    </div>
+    <div class="print-title">
+      <h2>JADWAL KHOTIB KHUTBAH JUMAT</h2>
+      <p id="printSub">Jumat mendatang — dapat berubah sewaktu-waktu</p>
+    </div>
+    <table class="print-table">
+      <thead>
+        <tr>
+          <th style="width:30px">NO</th>
+          <th style="width:105px">TANGGAL</th>
+          <th style="width:170px">KHATIB</th>
+          <th>TEMA KHUTBAH</th>
+          <th style="width:105px">STATUS</th>
+          <th style="width:70px">WAKTU</th>
+        </tr>
+      </thead>
+      <tbody id="printRows"></tbody>
+    </table>
+    <p class="print-note">Jadwal dapat berubah sewaktu-waktu sesuai kebijakan Dewan Kemakmuran Masjid (DKM). Informasi terbaru selalu tersedia di situs resmi masjid.</p>
+    <div class="print-sign">
+      <div class="sig"><b>Sekretaris DKM</b><div class="space"></div><span class="name">( ______________________ )</span></div>
+      <div class="sig"><b>Ketua DKM</b><div class="space"></div><span class="name">( ______________________ )</span></div>
+    </div>
+    <div class="print-meta">
+      <span>Dicetak dari situs resmi masjid pada <span id="printDate"></span></span>
+      <span>Dokumen jadwal khutbah Jumat</span>
+    </div>
+  </section>
+
+</main>
+
+<script type="module" src="khotib.js?v=10"></script>
+</body>
+</html>
