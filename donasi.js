@@ -3,10 +3,13 @@
    - donasi/rekening : daftar rekening & QRIS resmi (dikelola pengurus via Panel Admin)
    - donasi/settings : nomor WhatsApp untuk konfirmasi (opsional)
    - donasi/masuk    : laporan donasi dari jamaah (ditulis tanpa login, diverifikasi bendahara)
+   - donasi/status   : status tiap laporan (menunggu/terverifikasi/ditolak) — dibaca publik,
+                       ditulis bendahara. Riwayat di perangkat berubah otomatis & langsung.
+   - donasi/terbit   : donasi terverifikasi yang tampil publik di hasil-donasi.html
    Riwayat laporan tersimpan lokal (localStorage) sebagai bukti pengiriman di perangkat. */
 
 import { db } from "./firebase-config.js";
-import { ref, get, push } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-database.js";
+import { ref, get, push, set, onValue } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-database.js";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -16,12 +19,18 @@ const icon = n => `<svg class="icon"><use href="#${n}"/></svg>`;
 const LS_RIWAYAT = "mrf_donasi_riwayat";
 const LS_BANK = "mrf_donasi_bank";
 
-const state = { rekening: [], settings: {}, shown: false, bukti: "", buktiName: "", sending: false };
+const state = { rekening: [], settings: {}, statuses: {}, shown: false, bukti: "", buktiName: "", sending: false };
 
 function normalizeWa(v) { let d = String(v || "").replace(/\D/g, ""); if (d.startsWith("0")) d = "62" + d.slice(1); return d; }
 
 /* ---------- Riwayat laporan (lokal) ---------- */
 function readRiwayat() { try { return JSON.parse(localStorage.getItem(LS_RIWAYAT) || "[]"); } catch { return []; } }
+function statusBadge(id) {
+  const st = state.statuses[id]?.status;
+  if (st === "terverifikasi") return `<span class="rw-badge ok">${icon("i-check")} Terverifikasi</span>`;
+  if (st === "ditolak") return `<span class="rw-badge tolak">${icon("i-x")} Tidak dapat diproses</span>`;
+  return `<span class="rw-badge">${icon("i-clock")} Menunggu verifikasi</span>`;
+}
 function renderRiwayat() {
   const list = readRiwayat();
   const panel = $("riwayatPanel"), box = $("riwayatList"), clear = $("riwayatClear");
@@ -34,9 +43,14 @@ function renderRiwayat() {
         <b>${rupiah(r.nominal)}</b>
         <small>${esc(r.nama)}${r.almarhum ? ` • atas nama almarhum/ah ${esc(r.almarhum)}` : ""} • ${new Date(r.at).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" })}</small>
       </div>
-      <span class="rw-badge">Menunggu verifikasi</span>
+      ${statusBadge(r.id)}
     </div>`).join("");
 }
+/* Status diperbarui otomatis & langsung ketika bendahara memverifikasi di Panel Admin */
+onValue(ref(db, "donasi/status"),
+  snap => { state.statuses = snap.exists() ? snap.val() : {}; renderRiwayat(); },
+  err => console.warn("Sinkron status donasi tidak tersedia (butuh internet / aturan Firebase):", err?.message || err)
+);
 $("riwayatClear").onclick = () => {
   if (!confirm("Hapus riwayat laporan donasi di perangkat ini?")) return;
   localStorage.removeItem(LS_RIWAYAT);
@@ -225,6 +239,12 @@ $("donasiForm").addEventListener("submit", async e => {
   if (!state.bukti) { msg.textContent = "Lampirkan bukti transfer (foto mutasi rekening, struk ATM, atau bukti QRIS)."; $("dFile").closest(".dropzone").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
   if (!navigator.onLine) { msg.textContent = "Anda sedang offline. Sambungkan internet terlebih dahulu, atau gunakan tombol WhatsApp bila tersedia."; return; }
 
+  /* Gerbang konfirmasi: cegah foto yang salah terkirim sebagai bukti transfer */
+  if (!confirm(`Periksa sekali lagi sebelum mengirim:\n\n• Nominal: ${rupiah(nominal)}\n• Foto dilampirkan: ${state.buktiName || "-"}\n\nPastikan foto ini benar-benar BUKTI TRANSFER Anda sendiri (mutasi rekening, struk ATM, atau bukti QRIS) — bukan foto lain seperti foto masjid atau foto kegiatan.\n\nLaporan yang sudah terkirim hanya dapat diproses oleh bendahara.`)) {
+    msg.textContent = "Pengiriman dibatalkan. Periksa kembali foto bukti transfer Anda.";
+    return;
+  }
+
   state.sending = true;
   const btn = $("dSubmitBtn");
   const btnHtml = btn.innerHTML;
@@ -232,10 +252,12 @@ $("donasiForm").addEventListener("submit", async e => {
   btn.innerHTML = `${icon("i-clock")} Mengirim…`;
   msg.textContent = "Mengirim laporan donasi…";
   try {
-    await push(ref(db, "donasi/masuk"), { nama, nominal, almarhum, bukti: state.bukti, createdAt: Date.now() });
+    const pRef = push(ref(db, "donasi/masuk"));
+    await set(pRef, { nama, nominal, almarhum, bukti: state.bukti, createdAt: Date.now() });
+    const donasiId = pRef.key;
     try {
       const list = readRiwayat();
-      list.unshift({ at: Date.now(), nominal, nama, almarhum });
+      list.unshift({ id: donasiId, at: Date.now(), nominal, nama, almarhum });
       localStorage.setItem(LS_RIWAYAT, JSON.stringify(list.slice(0, 12)));
     } catch { /* penyimpanan penuh */ }
     resetDonasiForm();
