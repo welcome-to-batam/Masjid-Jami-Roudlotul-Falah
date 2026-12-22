@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#14583f">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Donasi & infak Masjid Jami' Roudlotul Falah Campurejo Panceng Gresik — transfer via rekening resmi atau QRIS, lengkap dengan dalil Al-Qur'an dan hadits tentang sedekah.">
+<title>Donasi &amp; Infak — Masjid Jami' Roudlotul Falah</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=9">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
+
+/* ---------- Hero donasi ---------- */
+.dn-hero{background:linear-gradient(140deg,var(--green-3) 0%,var(--green-2) 72%,#278a61 100%);color:#fff;text-align:center;padding:36px 20px 32px;position:relative;overflow:hidden}
+.dn-hero::before{content:"";position:absolute;top:-70px;right:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.06)}
+.dn-hero::after{content:"";position:absolute;bottom:-100px;left:-70px;width:230px;height:230px;border-radius:50%;background:rgba(233,189,84,.13)}
+.dn-hero .eyebrow{color:var(--gold-2)}
+.dn-hero h1{font-size:clamp(25px,5.4vw,38px);margin:10px auto 12px;font-weight:900;max-width:660px;line-height:1.22;position:relative;z-index:1}
+.dn-hero p{max-width:680px;margin:0 auto;color:#dceee4;font-size:13.5px;position:relative;z-index:1}
+.dn-hero p b{color:var(--gold-2)}
+.dn-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:17px;position:relative;z-index:1}
+.dn-chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(4px);border-radius:22px;padding:7px 14px;font-size:11.5px;font-weight:800}
+.dn-chip .icon{width:14px;height:14px;color:var(--gold-2)}
+
+/* ---------- Panel dasar (halaman ini) ---------- */
+.dn-wrap{max-width:900px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);margin:16px 0}
+.panel h2{color:var(--green);font-size:17px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.panel h2 .icon{width:18px;height:18px}
+.panel>.sub{font-size:12px;color:var(--muted);margin:0 0 14px}
+.bank-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.bank-head h2{margin:0}
+
+/* ---------- Kartu dalil ---------- */
+.dn-dalil{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+.dalil-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:17px 16px;box-shadow:var(--shadow);position:relative;display:flex;flex-direction:column}
+.dalil-kind{position:absolute;top:14px;right:14px;font-size:9px;font-weight:900;letter-spacing:.6px;border-radius:8px;padding:3px 9px}
+.dalil-kind.quran{background:var(--mint);color:var(--green-2)}
+.dalil-kind.hadits{background:#fdf3dd;color:#8a6a1f}
+.arab{font-family:'Amiri','Scheherazade New','Noto Naskh Arabic','Traditional Arabic',serif;direction:rtl;text-align:right;font-size:19px;line-height:2.05;color:var(--green-3);margin:4px 0 10px;word-break:break-word;padding-right:2px}
+.terjemah{font-size:12.5px;color:var(--ink);line-height:1.62;margin:0 0 11px;font-style:italic}
+.dalil-src{margin-top:auto;font-size:11px;font-weight:900;color:#a27a27;display:flex;align-items:center;gap:6px}
+.dalil-src .icon{width:12px;height:12px}
+@media(max-width:640px){.dn-dalil{grid-template-columns:1fr}.arab{font-size:17.5px}}
+
+/* ---------- Untuk apa donasi Anda ---------- */
+.impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.impact{background:var(--mint-2);border:1px solid var(--line);border-radius:14px;padding:14px 11px;text-align:center}
+.impact .imp-ico{width:38px;height:38px;border-radius:11px;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;margin:0 auto 8px;color:var(--green-2)}
+.impact .imp-ico .icon{width:19px;height:19px}
+.impact b{display:block;font-size:12.5px;color:var(--green);line-height:1.3}
+.impact small{display:block;font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+@media(max-width:640px){.impact-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- Langkah donasi ---------- */
+.dn-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:2px 0 6px}
+.dn-step{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:var(--mint-2);border:1px dashed #c9d9ce;border-radius:12px;padding:10px 6px}
+.dn-step i{width:24px;height:24px;border-radius:50%;background:var(--green);color:var(--gold-2);font-style:normal;font-weight:900;font-size:12px;display:grid;place-items:center}
+.dn-step span{font-size:10px;font-weight:800;color:var(--green);line-height:1.25}
+@media(max-width:480px){.dn-steps{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- Rekening & QR ---------- */
+.bank-toggle{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--green-2);background:var(--mint);color:var(--green);padding:10px 16px;border-radius:12px;font:inherit;font-size:13px;font-weight:900;cursor:pointer;transition:.2s}
+.bank-toggle:hover{background:var(--mint-2)}
+.bank-toggle .icon{width:15px;height:15px}
+.bank-hidden{display:flex;align-items:center;gap:9px;background:var(--mint-2);border:1.5px dashed #c9d9ce;border-radius:12px;padding:15px 14px;color:var(--muted);font-size:12.5px;font-weight:700}
+.bank-hidden .icon{width:17px;height:17px;color:var(--green-2);flex:none}
+.bank-list{display:grid;gap:11px;margin-top:12px}
+.bank-card{border:1px solid var(--line);border-radius:14px;padding:15px;background:linear-gradient(135deg,#fffaf0,var(--paper) 58%);box-shadow:var(--shadow)}
+.bank-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.bank-chip{background:var(--green);color:#fff;font-size:11px;font-weight:900;border-radius:8px;padding:4px 12px;letter-spacing:.3px}
+.bank-atas{font-size:12px;color:var(--muted);font-weight:800}
+.bank-num-row{display:flex;align-items:center;gap:9px;margin-top:10px;flex-wrap:wrap}
+.bank-num{font-family:'Courier New',monospace;font-size:20px;font-weight:900;letter-spacing:1.5px;color:var(--green-3);background:#f2f7f3;border:1px solid var(--line);border-radius:9px;padding:7px 13px}
+.copy-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #d4e2d8;background:var(--paper);color:var(--green);border-radius:9px;padding:8px 12px;font:inherit;font-size:12px;font-weight:900;cursor:pointer;transition:.15s}
+.copy-btn:hover{background:var(--mint)}
+.copy-btn .icon{width:13px;height:13px}
+.bank-qr{margin-top:12px;display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.bank-qr img{width:118px;height:118px;object-fit:contain;border-radius:10px;border:1px solid var(--line);background:#fff;padding:5px}
+.bank-qr small{font-size:11.5px;color:var(--muted);font-weight:800}
+.fraud-note{display:flex;gap:9px;align-items:flex-start;background:#fff8e7;border:1px solid #f0dfb5;border-radius:12px;padding:11px 13px;font-size:11.5px;color:#6b5624;margin-top:12px}
+.fraud-note .icon{width:14px;height:14px;flex:none;margin-top:2px}
+.empty-box{text-align:center;padding:24px 16px;color:var(--muted);font-size:12.5px;border:1.5px dashed #c9d9ce;border-radius:14px;margin-top:4px}
+.empty-box b{color:var(--green);display:block;margin-bottom:4px;font-size:13px}
+.empty-box .icon{width:26px;height:26px;margin-bottom:8px;color:var(--green-2)}
+
+/* ---------- Form donasi ---------- */
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.chips button{border:1px solid #d4e2d8;background:var(--paper);color:var(--green);border-radius:18px;padding:6px 14px;font:inherit;font-size:12px;font-weight:900;cursor:pointer;transition:.15s}
+.chips button:hover{background:var(--mint)}
+.chips button.gold{background:linear-gradient(135deg,var(--gold),#d8a83e);color:var(--gold-ink);border-color:transparent}
+.record-form label.dropzone{border:1.5px dashed #b9cec0;border-radius:13px;background:var(--mint-2);padding:17px 14px;text-align:center;cursor:pointer;transition:.2s;position:relative}
+.record-form label.dropzone:hover{background:var(--mint);border-color:var(--green-2)}
+.record-form label.dropzone input{position:absolute;width:1px;height:1px;opacity:0}
+.dz-ico{width:42px;height:42px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;margin:0 auto 8px;color:var(--green-2)}
+.dz-ico .icon{width:20px;height:20px}
+.dz-title{font-size:13px;font-weight:900;color:var(--green)}
+.dz-hint{font-size:11px;color:var(--muted);margin-top:3px}
+.preview{display:flex;gap:11px;align-items:center;margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:var(--paper)}
+.preview img{width:58px;height:58px;object-fit:cover;border-radius:9px;flex:none}
+.pv-meta{flex:1;min-width:0}
+.pv-meta b{display:block;font-size:12.5px;color:var(--green);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-meta small{font-size:11px;color:var(--muted)}
+.submit-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;border:0;background:linear-gradient(135deg,var(--gold),#d8a83e);color:var(--gold-ink);padding:15px 18px;border-radius:14px;font:inherit;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 10px 24px rgba(233,189,84,.42);transition:.2s;margin-top:8px}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(233,189,84,.5)}
+.submit-btn:disabled{opacity:.7;cursor:wait;transform:none}
+.submit-btn .icon{width:18px;height:18px}
+.wa-help{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--green-2);margin-top:10px}
+.wa-help .icon{width:13px;height:13px}
+
+/* ---------- Sukses & gagal kirim ---------- */
+.center-panel{text-align:center;padding:24px 16px}
+.ok-ico,.err-ico{width:64px;height:64px;border-radius:50%;background:#e5f5e9;color:#17623e;display:grid;place-items:center;margin:0 auto 14px}
+.err-ico{background:#fbeaea;color:#a33b37}
+.ok-ico .icon,.err-ico .icon{width:30px;height:30px}
+.center-panel h3{color:var(--green);margin:0 0 6px;font-size:19px}
+.center-panel>p{color:var(--muted);font-size:13px;max-width:500px;margin:0 auto 16px}
+.suc-detail{display:grid;gap:9px;background:var(--mint-2);border:1px solid var(--line);border-radius:13px;padding:15px;max-width:430px;margin:0 auto 16px;text-align:left}
+.suc-detail div{display:flex;justify-content:space-between;gap:12px}
+.suc-detail small{color:var(--muted);font-weight:800;font-size:11px}
+.suc-detail b{font-size:13px;color:var(--green);text-align:right}
+.panel-actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.wa-btn{display:inline-flex;align-items:center;gap:8px;background:#1fa855;color:#fff;border-radius:12px;padding:11px 16px;font:inherit;font-size:13px;font-weight:900;border:0;cursor:pointer;text-decoration:none}
+.wa-btn:hover{background:#189146}
+.wa-btn .icon{width:15px;height:15px}
+
+/* ---------- Riwayat ---------- */
+.rw-row{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 13px;margin-bottom:8px;background:var(--paper)}
+.rw-row b{color:var(--green);font-size:13.5px}
+.rw-row small{display:block;color:var(--muted);font-size:11px;margin-top:1px}
+.rw-badge{background:#fdf3dd;color:#8a6a1f;border-radius:8px;padding:3px 10px;font-size:10.5px;font-weight:900;white-space:nowrap}
+.rw-clear{border:0;background:none;color:#a33b37;font:inherit;font-size:11.5px;font-weight:900;cursor:pointer;padding:2px 0;display:inline-flex;align-items:center;gap:5px}
+.rw-clear .icon{width:12px;height:12px}
+
+/* ---------- Responsif ---------- */
+@media(max-width:620px){
+  .admin-top{padding:10px 14px}
+  .admin-header-actions{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:7px}
+  .admin-header-actions .outline-button,.admin-header-actions .primary-button{width:100%;min-width:0;padding:9px 6px;font-size:12px;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:5px}
+  .panel{padding:15px 14px}
+  .dn-hero{padding:30px 16px 28px}
+}
+body.admin-page{overflow-x:clip}
+</style>
+</head>
+
+<body class="admin-page">
+
+<!-- Sprite ikon halaman ini -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-mosque" viewBox="0 0 24 24"><path d="M12 2.5c-3.2 2.4-5.8 4.3-5.8 7.3h11.6c0-3-2.6-4.9-5.8-7.3z"/><path d="M4.5 21v-8.5"/><path d="M19.5 21v-8.5"/><path d="M4.5 12.5h15"/><path d="M10 21v-3.5a2 2 0 0 1 4 0V21"/><path d="M2 21h20"/></symbol>
+  <symbol id="i-donasi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8.1c-1.15-1.3-3.3-.85-3.9.65-.5 1.25.05 2.5 1.05 3.4l2.85 2.65 2.85-2.65c1-.9 1.55-2.15 1.05-3.4-.6-1.5-2.75-1.95-3.9-.65z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-quran" viewBox="0 0 24 24"><path d="M2 6h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 6h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/><path d="M12 1l.9 1.7 1.9.3-1.4 1.4.3 1.9-1.7-.9-1.7.9.3-1.9L9.2 3l1.9-.3z"/></symbol>
+  <symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.98 0L21 7"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
+  <symbol id="i-moonstar" viewBox="0 0 24 24"><path d="M12 3h.01"/><path d="M18 5h4"/><path d="M20 3v4"/><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+</svg>
+
+<header class="admin-top">
+  <a href="index.html" class="brand compact">
+    <img src="assets/icon-192.png" alt="Logo masjid">
+    <span><b>MASJID JAMI' ROUDLOTUL FALAH</b><strong>Donasi &amp; Infak</strong><small>Beramal untuk Rumah Allah</small></span>
+  </a>
+  <div class="admin-header-actions">
+    <a href="index.html" class="outline-button">← Ke Beranda</a>
+    <a href="keuangan.html" class="outline-button">Buku Kas Digital</a>
+  </div>
+</header>
+
+<main class="admin-wrap dn-wrap">
+
+  <!-- Judul & sub judul donasi -->
+  <section class="dn-hero">
+    <span class="eyebrow">INFAK &amp; SEDIKAH</span>
+    <h1>Menabung Amal untuk<br>Masjid Roudlotul Falah</h1>
+    <p>Setiap rupiah yang Anda titipkan menjadi bagian dari rumah Allah — berbuah <b>pahala terus-menerus</b>, di dunia hingga akhirat. Bergabung bersama ratusan jamaah yang menyukseskan dakwah dan pelayanan masjid kampung kita.</p>
+    <div class="dn-chips">
+      <span class="dn-chip"><svg class="icon"><use href="#i-mosque"/></svg> Amal Jariyah</span>
+      <span class="dn-chip"><svg class="icon"><use href="#i-moonstar"/></svg> Pahala Berlipat-lipat</span>
+      <span class="dn-chip"><svg class="icon"><use href="#i-check"/></svg> Transparan &amp; Amanah</span>
+    </div>
+  </section>
+
+  <!-- Dalil Al-Qur'an & Hadits -->
+  <section class="panel">
+    <h2><svg class="icon"><use href="#i-quran"/></svg> Didorong oleh Dalil, Bukan Sekadar Ajakan</h2>
+    <p class="sub">Al-Qur'an dan hadits berulang kali menjanjikan keberkahan bagi yang berinfak di jalan Allah.</p>
+    <div class="dn-dalil">
+
+      <article class="dalil-card">
+        <span class="dalil-kind quran">AL-QUR'AN</span>
+        <p class="arab">مَثَلُ الَّذِينَ يُنفِقُونَ أَمْوَالَهُمْ فِي سَبِيلِ اللَّهِ كَمَثَلِ حَبَّةٍ أَنبَتَتْ سَبْعَ سَنَابِلَ فِي كُلِّ سُنبُلَةٍ مِائَةُ حَبَّةٍ وَاللَّهُ يُضَاعِفُ لِمَن يَشَاءُ وَاللَّهُ وَاسِعٌ عَلِيمٌ</p>
+        <p class="terjemah">"Perumpamaan orang yang menginfakkan hartanya di jalan Allah seperti sebutir biji yang menumbuhkan tujuh tangkai, pada setiap tangkai terdapat seratus biji. Allah melipatgandakan (ganjaran) bagi siapa yang Dia kehendaki. Allah Maha Luas (karunia-Nya) lagi Maha Mengetahui."</p>
+        <span class="dalil-src"><svg class="icon"><use href="#i-book"/></svg> QS Al-Baqarah : 261</span>
+      </article>
+
+      <article class="dalil-card">
+        <span class="dalil-kind quran">AL-QUR'AN</span>
+        <p class="arab">آمِنُوا بِاللَّهِ وَرَسُولِهِ وَأَنفِقُوا مِمَّا جَعَلَكُم مُّسْتَخْلَفِينَ فِيهِ فَالَّذِينَ يُؤْمِنُونَ مِنكُمْ وَيُنفِقُونَ لَهُمْ أَجْرٌ كَبِيرٌ</p>
+        <p class="terjemah">"Berimanlah kamu kepada Allah dan Rasul-Nya, dan infakkanlah sebagian hartamu yang Allah menjadikan kamu menguasainya. Maka orang-orang yang beriman di antara kamu dan berinfak, mereka memperoleh pahala yang besar."</p>
+        <span class="dalil-src"><svg class="icon"><use href="#i-book"/></svg> QS Al-Hadid : 7</span>
+      </article>
+
+      <article class="dalil-card">
+        <span class="dalil-kind hadits">HADITS</span>
+        <p class="arab">مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ</p>
+        <p class="terjemah">"Tidaklah sedekah itu mengurangi harta." Justru sebaliknya — Allah menggantinya dengan yang lebih baik dan menambahkan keberkahan pada rezeki Anda.</p>
+        <span class="dalil-src"><svg class="icon"><use href="#i-book"/></svg> HR Muslim No. 2588</span>
+      </article>
+
+      <article class="dalil-card">
+        <span class="dalil-kind hadits">HADITS</span>
+        <p class="arab">مَنْ بَنَى مَسْجِدًا لِلَّهِ بَنَى اللَّهُ لَهُ فِي الْجَنَّةِ مِثْلَهُ</p>
+        <p class="terjemah">"Barangsiapa membangun masjid karena Allah, maka Allah akan membangunkan untuknya yang seperti itu (istana) di surga." Setiap jamaah beribadah di masjid ini, pahalanya ikut mengalir kepada Anda.</p>
+        <span class="dalil-src"><svg class="icon"><use href="#i-book"/></svg> HR Muslim No. 533</span>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Untuk apa donasi Anda -->
+  <section class="panel">
+    <h2><svg class="icon"><use href="#i-heart"/></svg> Untuk Apa Donasi Anda?</h2>
+    <p class="sub">Dana disalurkan sesuai amanat — dan seluruh pemasukan-pengeluaran dapat Anda pantau di Buku Kas Digital.</p>
+    <div class="impact-grid">
+      <div class="impact"><span class="imp-ico"><svg class="icon"><use href="#i-handshake"/></svg></span><b>Operasional Masjid</b><small>Listrik, air, kebersihan, dan kebutuhan harian rumah Allah</small></div>
+      <div class="impact"><span class="imp-ico"><svg class="icon"><use href="#i-mosque"/></svg></span><b>Pembangunan &amp; Perawatan</b><small>Perbaikan gedung, sound system, dan fasilitas ibadah</small></div>
+      <div class="impact"><span class="imp-ico"><svg class="icon"><use href="#i-book"/></svg></span><b>Kajian &amp; Pendidikan</b><small>TPA, kajian rutin, dan pembinaan jamaah</small></div>
+      <div class="impact"><span class="imp-ico"><svg class="icon"><use href="#i-heart"/></svg></span><b>Program Sosial</b><small>Santunan yatim, berbagi Ramadan, dan pelayanan masyarakat</small></div>
+    </div>
+  </section>
+
+  <!-- Rekening & QRIS resmi -->
+  <section class="panel" id="bankPanel">
+    <div class="bank-head">
+      <h2><svg class="icon"><use href="#i-wallet"/></svg> Rekening &amp; QRIS Resmi</h2>
+      <button id="bankToggle" class="bank-toggle" type="button" hidden></button>
+    </div>
+    <p class="sub" id="bankSub">Kelola pengurus melalui Panel Admin → Donasi. Nomor rekening resmi hanya yang tercantum di halaman ini.</p>
+    <div id="bankArea"><div class="empty-box"><b>Memuat rekening…</b></div></div>
+  </section>
+
+  <!-- Form donasi -->
+  <section class="panel" id="formPanel">
+    <h2><svg class="icon"><use href="#i-donasi"/></svg> Form Donasi</h2>
+    <p class="sub">Laporan Anda akan diterima bendahara dan diverifikasi sebelum dicatat di buku kas. Data donatur tidak dipublikasikan.</p>
+    <div class="dn-steps">
+      <div class="dn-step"><i>1</i><span>Isi Data Donatur</span></div>
+      <div class="dn-step"><i>2</i><span>Transfer / Scan QRIS</span></div>
+      <div class="dn-step"><i>3</i><span>Unggah Bukti Transfer</span></div>
+      <div class="dn-step"><i>4</i><span>Kirim Laporan</span></div>
+    </div>
+
+    <form id="donasiForm" class="dform record-form" novalidate>
+      <label>Nama Donatur <small style="font-weight:700;color:var(--muted)">(kosongkan bila ingin ditulis "Hamba Allah")</small>
+        <input id="dNama" type="text" maxlength="80" placeholder="Hamba Allah" autocomplete="name">
+      </label>
+
+      <label>Nominal Donasi (Rp)
+        <input id="dNominal" type="text" inputmode="numeric" placeholder="50.000" autocomplete="off">
+      </label>
+      <div class="chips" id="nominalChips">
+        <button type="button" data-val="25000">25.000</button>
+        <button type="button" data-val="50000" class="gold">50.000</button>
+        <button type="button" data-val="100000">100.000</button>
+        <button type="button" data-val="200000">200.000</button>
+        <button type="button" data-val="500000">500.000</button>
+      </div>
+
+      <label>Donasi atas nama almarhum / almarhumah <small style="font-weight:700;color:var(--muted)">(opsional — agar pahala mengalir kepada mereka)</small>
+        <input id="dAlmarhum" type="text" maxlength="80" placeholder="cth: Umayah binti Ngatrop" autocomplete="off">
+      </label>
+
+      <label>Bukti Transfer <small style="font-weight:700;color:var(--muted)">(wajib — foto mutasi rekening, struk ATM, atau bukti QRIS)</small>
+      </label>
+      <label class="dropzone">
+        <input id="dFile" type="file" accept="image/*">
+        <span class="dz-ico"><svg class="icon"><use href="#i-upload"/></svg></span>
+        <span class="dz-title">Pilih Foto dari HP Anda</span>
+        <span class="dz-hint">Ketuk di sini untuk memilih foto bukti transfer di memori HP</span>
+      </label>
+      <div id="dPreview" class="preview" hidden>
+        <img id="dPreviewImg" alt="Pratinjau bukti transfer">
+        <div class="pv-meta"><b id="dPreviewName">foto.jpg</b><small>Siap dikirim bersama laporan donasi</small></div>
+        <button type="button" id="dPreviewRemove" class="mini-button danger">Hapus</button>
+      </div>
+      <p id="dFileMsg" class="message" aria-live="polite"></p>
+
+      <button id="dSubmitBtn" type="submit" class="submit-btn"><svg class="icon"><use href="#i-check"/></svg> Kirim Donasi</button>
+      <p id="dFormMsg" class="message" aria-live="polite"></p>
+      <a id="formWaHelp" class="wa-help" href="#" target="_blank" rel="noopener" hidden><svg class="icon"><use href="#i-phone"/></svg> Kesulitan mengirim? Konfirmasi via WhatsApp</a>
+    </form>
+  </section>
+
+  <!-- Sukses -->
+  <section class="panel center-panel" id="successPanel" hidden>
+    <div class="ok-ico"><svg class="icon"><use href="#i-check"/></svg></div>
+    <h3>Jazakumullahu Khairan!</h3>
+    <p>Laporan donasi Anda telah terkirim ke bendahara. Setelah bukti transfer diverifikasi, donasi dicatat resmi di <b>Buku Kas Digital</b>. Barakallahu fiik.</p>
+    <div class="suc-detail" id="sucDetail"></div>
+    <div class="panel-actions">
+      <a id="sucWa" class="wa-btn" href="#" target="_blank" rel="noopener" hidden><svg class="icon"><use href="#i-phone"/></svg> Konfirmasi via WhatsApp</a>
+      <button id="sucAgain" class="outline-button" type="button"><svg class="icon" style="width:13px;height:13px;display:inline-block;vertical-align:-2px"><use href="#i-refresh"/></svg> Donasi Lagi</button>
+    </div>
+  </section>
+
+  <!-- Gagal kirim -->
+  <section class="panel center-panel" id="errorPanel" hidden>
+    <div class="err-ico"><svg class="icon"><use href="#i-x"/></svg></div>
+    <h3>Laporan Belum Terkirim</h3>
+    <p id="errText">Koneksi internet bermasalah, atau fitur kirim donasi belum diaktifkan pengurus (aturan keamanan database). Coba lagi, atau lapor langsung via WhatsApp bila tersedia.</p>
+    <div class="panel-actions">
+      <button id="errBack" class="primary-button" type="button">Coba Lagi</button>
+      <a id="errWa" class="wa-btn" href="#" target="_blank" rel="noopener" hidden><svg class="icon"><use href="#i-phone"/></svg> Lapor via WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- Riwayat laporan -->
+  <section class="panel" id="riwayatPanel" hidden>
+    <h2><svg class="icon"><use href="#i-clock"/></svg> Riwayat Laporan Donasi Anda</h2>
+    <p class="sub">Tersimpan di perangkat ini (tidak terlihat oleh orang lain). Status menjadi "dicatat" setelah bendahara memverifikasi.</p>
+    <div id="riwayatList"></div>
+    <button id="riwayatClear" class="rw-clear" type="button" hidden><svg class="icon"><use href="#i-trash"/></svg> Bersihkan riwayat</button>
+  </section>
+
+  <p class="notice">Catatan: donasi tunai tetap dapat diserahkan ke <b>kotak amal masjid</b>. Laporan melalui halaman ini diperuntukkan bagi donasi transfer. Semua laporan diverifikasi bendahara sebelum dicatat ke buku kas.</p>
+
+</main>
+
+<script type="module" src="donasi.js?v=10"></script>
+</body>
+</html>
